@@ -14,7 +14,22 @@ import "./product-theme.css";
 import Script from "next/script";
 import { themeInit } from "@/lib/theme";
 const baseMetadata: Metadata = {
-  icons: { icon: "/favicon.svg" },
+  applicationName: "MCT Emlak Rize",
+  appleWebApp: {
+    capable: true,
+    title: "MCT Emlak Rize",
+    statusBarStyle: "default",
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
+  manifest: "/site.webmanifest",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   ),
